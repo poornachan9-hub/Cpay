@@ -1,0 +1,109 @@
+╔══════════════════════════════════════════════════════════════════╗
+║          CryptoPay — Polygon Blockchain + AI/ML DApp            ║
+║                       Quick Start Guide                          ║
+╚══════════════════════════════════════════════════════════════════╝
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  WHICH FILE DO I DOUBLE-CLICK?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  First time only  →  setup.bat   (installs dependencies)
+  Every other time →  start.bat   (starts the application)
+  To stop services →  stop.bat    (safely terminates all services)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  WHICH URL OPENS?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Main DApp           →  http://localhost:3000
+  Transfer / AI Risk  →  http://localhost:3000/transfer
+  Supply Chain        →  http://localhost:3000/shipments
+  KYC Management      →  http://localhost:3000/kyc
+  AI Model Analytics  →  http://localhost:3000/ai-analytics
+  Payments            →  http://localhost:3000/payments
+
+  Backend API         →  http://localhost:4000
+  Backend Health      →  http://localhost:4000/health  → {"status":"ok"}
+  ML Risk API         →  http://localhost:3000/api/predict-tx-risk  (GET)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  WHICH SERVICES START?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Service                     Port   Window Title
+  ────────────────────────────────────────────────────────────────
+  Next.js Frontend DApp        3000  "CryptoPay Frontend [Port 3000]"
+  Express/TypeScript Backend   4000  "CryptoPay Backend [Port 4000]"
+  Python ML Inference          n/a   Runs per-request inside Next.js
+                                      API route — no separate window
+
+  The Hardhat local blockchain (port 8545) is NOT started automatically
+  because the app connects to Polygon Mainnet/Testnet via your RPC URL.
+  Start it manually only if testing against a local node (see commands.md).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  WHAT TO DO IF STARTUP FAILS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  1. PORT CONFLICT ("Port 3000/4000 occupied by unrelated process")
+     → Open Task Manager, find the process using that port, close it,
+       then re-run start.bat.
+     → Or run in PowerShell:
+         netstat -ano | findstr ":3000"
+         netstat -ano | findstr ":4000"
+
+  2. "Frontend dependencies are missing" or "Backend dependencies missing"
+     → Run setup.bat to install node_modules.
+
+  3. Backend window shows errors about DATABASE_URL or JWT_SECRET
+     → Open backend\.env and fill in the missing values.
+     → Copy backend\.env.example to backend\.env if the file is missing.
+
+  4. Frontend window shows errors about SUPABASE or NEXT_PUBLIC_
+     → Open .env.local and fill in the missing values.
+     → Copy .env.local.example to .env.local if the file is missing.
+
+  5. "AI risk prediction unavailable" on the Transfer page
+     → Check that polygon-ml-dataset\.venv\Scripts\python.exe exists.
+     → Check that model files exist in:
+         polygon-ml-dataset\results_50000\domain_models\
+     → Run setup.bat to recreate the Python venv if needed.
+
+  6. Backend health check fails (stays orange/red in browser)
+     → Database connection may be unavailable. Check DATABASE_URL in
+       backend\.env. The rest of the app continues to work.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  HOW TO STOP THE SERVICES SAFELY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Option A (Recommended):
+     Double-click stop.bat — it cleanly terminates all frontend and backend
+     processes, closes the terminal windows, and frees ports 3000 and 4000.
+
+  Option B:
+     1. Close the "CryptoPay Backend [Port 4000]" terminal window.
+     2. Close the "CryptoPay Frontend [Port 3000]" terminal window.
+
+  To verify all services stopped, run in PowerShell:
+      netstat -ano | findstr ":3000 :4000"
+  (should return nothing)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  FIRST-TIME SETUP CHECKLIST
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  [ ] Node.js v18+ installed  (https://nodejs.org/)
+  [ ] Python 3.9+  installed  (https://python.org/)
+  [ ] setup.bat run at least once
+  [ ] .env.local configured   (copy from .env.local.example)
+  [ ] backend\.env configured (copy from backend\.env.example)
+  [ ] Supabase project URL + anon key filled in .env.local
+  [ ] Backend secrets filled in backend\.env (JWT, DB, Pinata, etc.)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  MORE DETAIL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  See commands.md for the full terminal command reference including
+  optional Hardhat node and direct Python ML testing commands.
